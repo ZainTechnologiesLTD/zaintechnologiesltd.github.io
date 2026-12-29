@@ -1,125 +1,41 @@
-const CACHE_NAME = 'zain-technologies-v1.2';
-const urlsToCache = [
-  '/',
-  '/index.html',
-  '/about.html',
-  '/services.html',
-  '/contact.html',
-  '/assets/css/styles.css',
-  '/assets/js/main.js',
-  '/assets/img/logo.svg',
-  '/assets/img/apple-touch-icon.png',
-  '/manifest.webmanifest',
-];
+// Cache only this site's public pages and assets. Never cache query strings or form data.
+const prefix='zain-technologies-';
+const version=prefix+'20261229.1';
+const pages=["/","/about.html","/services.html","/contact.html"];
+const core=["/assets/fonts/geist.woff2","/assets/fonts/mono.woff2","/assets/css/styles.css","/assets/css/zainbot.css","/assets/js/main.js","/assets/js/enquiry.js","/assets/js/zainbot.js","/assets/img/mark.svg","/assets/img/founder-320.webp","/manifest.webmanifest"];
+const allowed=new Set([...pages,...core]);
 
-// Install service worker
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
-  );
-  self.skipWaiting();
+self.addEventListener('install', event=>{
+  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])));
 });
 
-// Activate service worker
-self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
-  return self.clients.claim();
+self.addEventListener('activate', event=>{
+  event.waitUntil((async()=>{
+    for (const name of await caches.keys()) {
+      if(name.startsWith(prefix)&&name!==version)await caches.delete(name);
+    }
+    await self.clients.claim();
+  })());
 });
 
-// Fetch event
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Return cached version or fetch from network
-        if (response) {
-          return response;
-        }
-        
-        return fetch(event.request);
+self.addEventListener('fetch', event=>{
+  const request=event.request;
+  const {origin,pathname,search}=new URL(request.url);
+  if(request.method!=='GET'||origin!==self.location.origin||(search&&pathname!=='/contact.html')||request.headers.has('range'))return;
+  const path=pathname.replace(/\/index\.html$/,'/');
+  if(!allowed.has(path)&&!/^\/assets\/[a-z0-9._/-]+\.(webp|png|svg|woff2|js|css)$/.test(path))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(version);
+    try {
+      const response=await fetch(request);
+      if(!search&&response.ok&&!response.redirected&&response.type==='basic'){
+        const copy=response.clone();
+        event.waitUntil(cache.put(path,copy).catch(()=>{}));
       }
-    )
-  );
-});
-
-// Background sync for form submissions
-self.addEventListener('sync', event => {
-  if (event.tag === 'contact-form') {
-    event.waitUntil(sendContactForm());
-  }
-});
-
-// Push notifications (optional)
-self.addEventListener('push', event => {
-  const options = {
-    body: event.data ? event.data.text() : 'New update available',
-    icon: '/assets/img/logo.svg',
-    badge: '/assets/img/logo.svg',
-    vibrate: [100, 50, 100],
-    data: {
-      dateOfArrival: Date.now(),
-      primaryKey: 1
-    },
-    actions: [
-      {
-        action: 'explore',
-        title: 'Explore',
-        icon: '/assets/img/checkmark.png'
-      },
-      {
-        action: 'close',
-        title: 'Close',
-        icon: '/assets/img/xmark.png'
-      }
-    ]
-  };
-  
-  event.waitUntil(
-    self.registration.showNotification('Zain Technologies', options)
-  );
-});
-
-// Handle notification clicks
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-  
-  if (event.action === 'explore') {
-    event.waitUntil(
-      clients.openWindow('/')
-    );
-  }
-});
-
-// Helper function for form submission
-async function sendContactForm() {
-  try {
-    // Get stored form data from IndexedDB or localStorage
-    // This is a placeholder for actual implementation
-    console.log('Background sync: Contact form processed');
-  } catch (error) {
-    console.error('Background sync failed:', error);
-    throw error;
-  }
-}
-
-// Performance monitoring
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+      return response;
+    }catch {
+      const smaller=path.replace('founder-640','founder-320');
+      return await cache.match(path)||await cache.match(smaller)||Response.error();
+    }
+  })());
 });

@@ -1,219 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About | Zain Technologies Ltd.</title>
-    <meta name="description" content="Meet the leadership team behind Zain Technologies Ltd. and explore our mission, values, and global footprint." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="About · Zain Technologies Ltd." />
-    <meta property="og:description" content="Healthcare innovators and enterprise technology leaders delivering AI-powered platforms worldwide." />
-    <meta property="og:image" content="assets/img/logo.png" />
-  <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/png" href="assets/img/logo.png" />
-  <link rel="apple-touch-icon" sizes="256x256" href="assets/img/apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" data-nav>
-      <div class="container header-inner">
-        <a class="brand" href="index.html">
-          <img src="assets/img/logo.png" alt="Zain Technologies Ltd." width="140" height="48" />
-          <span>Zain Technologies Ltd.</span>
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
-          <span class="nav-toggle__line"></span>
-          <span class="nav-toggle__line"></span>
-          <span class="nav-toggle__line"></span>
-          <span class="sr-only">Toggle navigation</span>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us | Zain Technologies Ltd.</title>
+  <meta name="description" content="Meet the leadership of Zain Technologies Ltd. and learn how the company approaches software, networking and technology operations.">
+  <meta name="theme-color" content="#0b1019">
+  <link rel="canonical" href="https://zaintechnologiesltd.github.io/about.html">
+  <meta property="og:title" content="About us | Zain Technologies Ltd.">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Meet the leadership of Zain Technologies Ltd. and learn how the company approaches software, networking and technology operations.">
+  <meta property="og:url" content="https://zaintechnologiesltd.github.io/about.html">
+  <meta property="og:image" content="https://zaintechnologiesltd.github.io/assets/img/preview.png">
+  <meta property="og:image:alt" content="Zain Technologies Ltd. software and infrastructure engineering">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/zain-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-nav>
+    <div class="container bar">
+      <a href="/" class="brand" aria-label="Zain Technologies Ltd. home"><svg width="46" height="33" viewBox="0 0 46 33" aria-hidden="true" class="emblem"><path d="M29 4H12L4 11h14L0 29h29v-6H14L33 4Z" fill="currentColor"/><path d="M35 4h11l-7 7h-6v12h9l-6 6h-6V9Z" fill="currentColor"/><path d="M3 10h11m17 19v-7" fill="none" stroke="var(--signal)" stroke-width="1.8"/><circle cx="15" cy="10" r="1.9" fill="var(--signal)"/><circle cx="31" cy="21" r="1.9" fill="var(--signal)"/></svg><span>Zain<span> Technologies</span></span></a>
+      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+      <nav id="primary-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/#product">ZAIN HMS</a>
+        <a href="/about.html" aria-current="page">About</a>
+        <a href="/governance.html">Governance</a>
+        <a class="mobile-contact" href="/contact.html">Contact</a>
+      </nav>
+      <div class="utility">
+        <button type="button" data-theme-toggle aria-pressed="true" aria-label="Dark mode" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
         </button>
-        <nav class="site-nav" id="primary-nav" aria-label="Primary">
-          <ul class="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html" class="is-active">About</a></li>
-            <li><a href="services.html">Solutions</a></li>
-            <li><a href="governance.html">Governance</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-          <div class="nav-cta">
-            <button class="btn btn--ghost btn--icon" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
-              <span class="theme-toggle__icon" aria-hidden="true">🌗</span>
-              <span class="theme-toggle__label" aria-hidden="true">Dark mode</span>
-            </button>
-            <a class="btn btn--primary" href="contact.html#enquiries">Start a Project</a>
-            <a class="btn btn--ghost" href="mailto:partners@zain-technologies.com">Partner with us</a>
+        <a class="button contact-nav" href="/contact.html">Contact <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="subhero">
+      <div class="container">
+        <p class="label">About Zain</p>
+        <h1>Technology for the people<br>who run the service.</h1>
+        <p class="lead">We work with clinical, business and IT teams to build applications, connect facilities and plan for day-to-day operations.</p>
+      </div>
+    </section>
+    <section class="section container split">
+      <div>
+        <p class="label">Our purpose</p>
+        <h2 id="mission-heading">Start with the work people do</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">A nurse, a network administrator and a finance officer use the same hospital system in very different ways.</p>
+        <p>Our job is to understand each person’s tasks, give them the right level of access and connect the systems they need. We design for the people who maintain those systems, too.</p>
+        <a class="line-link" href="/services.html">Our services <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
+    <section class="section feature">
+      <div class="container">
+        <p class="label">People</p>
+        <h2 id="leadership-heading">Leadership</h2>
+        <div class="leadership">
+          <img src="/assets/img/founder-320.webp" srcset="/assets/img/founder-320.webp 320w, /assets/img/founder-640.webp 640w" sizes="(max-width:600px) 80vw, 300px" width="320" height="320" loading="lazy" alt="Md Mehedi Hossain">
+          <div>
+            <article>
+              <h3>Md Mehedi Hossain</h3>
+              <p class="role">Founder &amp; Chairman</p>
+              <p>Mehedi works on healthcare software architecture, cybersecurity and deployment automation. His background spans network administration, security operations and DevOps.</p>
+              <a class="line-link" href="https://www.linkedin.com/in/mehedi95/">LinkedIn <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </article>
+            <article>
+              <h3>Md Asad Ullah</h3>
+              <p class="role">Managing Director</p>
+              <p>Asad leads operations, service delivery and the coordination of work across teams and partners.</p>
+              <a class="line-link" href="mailto:zainit.bd@gmail.com?subject=Operations%20enquiry">Contact operations <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </article>
           </div>
+        </div>
+      </div>
+    </section>
+    <section class="section container split">
+      <div>
+        <p class="label">Company</p>
+        <h2 id="history-heading">Our roots in Bangladesh</h2>
+      </div>
+      <div class="prose">
+        <p>Zain Technologies Ltd. began in Bangladesh in 2018. The company introduced ZAIN HMS in 2021 to connect clinical and administrative workflows. Our work also covers enterprise networks, data platforms and managed operations.</p>
+        <h3 id="culture-heading">Teaching and collaboration</h3>
+        <p>We support technical training and mentoring through practical workshops. Our engineering interests include clinical decision support, accessible software and ways to make infrastructure easier to maintain.</p>
+        <a class="line-link" href="/governance.html">Corporate governance <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
+    <section class="outreach" id="cta-heading">
+      <div class="container split">
+        <div>
+          <p class="label">Contact</p>
+          <h2>What are you working on?</h2>
+        </div>
+        <div>
+          <p>Tell us who uses the system, where the work slows down and what needs to change.</p>
+          <a class="button" href="/contact.html#enquiries">Discuss your project <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a href="/" class="brand" aria-label="Zain Technologies Ltd. home"><svg width="46" height="33" viewBox="0 0 46 33" aria-hidden="true" class="emblem"><path d="M29 4H12L4 11h14L0 29h29v-6H14L33 4Z" fill="currentColor"/><path d="M35 4h11l-7 7h-6v12h9l-6 6h-6V9Z" fill="currentColor"/><path d="M3 10h11m17 19v-7" fill="none" stroke="var(--signal)" stroke-width="1.8"/><circle cx="15" cy="10" r="1.9" fill="var(--signal)"/><circle cx="31" cy="21" r="1.9" fill="var(--signal)"/></svg><span>Zain Technologies</span></a>
+          <p>Dhaka, Bangladesh</p>
+          <a href="mailto:zainit.bd@gmail.com">zainit.bd@gmail.com</a>
+        </div>
+        <nav aria-label="Company">
+          <strong>Company</strong>
+          <a href="/about.html">About us</a>
+          <a href="/about.html#leadership-heading">Leadership</a>
+          <a href="/governance.html">Governance</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+        <nav aria-label="Explore">
+          <strong>Explore</strong>
+          <a href="/services.html">Services</a>
+          <a href="/#product">ZAIN HMS</a>
+          <a href="/#insights">Technical insights</a>
+          <a href="/#faq-heading">FAQ</a>
         </nav>
       </div>
-    </header>
-
-    <main id="main">
-      <section class="page-hero">
-        <div class="container narrow">
-          <p class="eyebrow">Who we are</p>
-          <h1>We build compassionate, resilient, and intelligent technology for critical missions.</h1>
-          <p class="lead">Founded by engineers who have delivered enterprise healthcare platforms across MENA and APAC, Zain Technologies unites strategists, builders, and operators committed to impactful innovation.</p>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="mission-heading">
-        <div class="container two-column">
-          <div>
-            <h2 id="mission-heading">Mission &amp; values</h2>
-            <p><strong>Mission:</strong> Build compassionate, secure, and intelligent platforms that empower clinicians, energise operations, and scale responsibly across the globe.</p>
-            <ul class="checklist">
-              <li>Design for people first — clinicians, citizens, and operators.</li>
-              <li>Engineer with integrity — secure, compliant, and transparent.</li>
-              <li>Deliver with empathy — cross-functional teams embedded with clients.</li>
-              <li>Grow with purpose — partnerships that uplift ecosystems.</li>
-            </ul>
-          </div>
-          <div class="card card--highlight">
-            <h3>2025 Snapshot</h3>
-            <dl class="stat-list">
-              <div><dt>18+</dt><dd>Hospitals &amp; enterprises served</dd></div>
-              <div><dt>3.2M+</dt><dd>Patient records stewarded</dd></div>
-              <div><dt>20+</dt><dd>Production releases / month</dd></div>
-              <div><dt>99.9%</dt><dd>Platform uptime</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--alt" aria-labelledby="leadership-heading">
-        <div class="container">
-          <div class="section__intro">
-            <p class="eyebrow">Leadership</p>
-            <h2 id="leadership-heading">Guided by builders who deliver at scale.</h2>
-            <p>Our leadership team blends clinical technology experience with modern DevOps, AI, and security expertise.</p>
-          </div>
-          <div class="profile-grid">
-            <article class="profile-card">
-              <h3>Md. Mehedi Hossain</h3>
-              <p class="profile-title">Founder &amp; Chairman · Healthcare Systems Architect</p>
-              <p>9+ years leading full-stack healthcare platforms, championing HIPAA-ready workflows, GitOps, and AI-assisted clinical operations.</p>
-              <ul class="profile-links">
-                <li><a href="mailto:mehedi@zain-technologies.com">Email</a></li>
-                <li><a href="https://www.linkedin.com/in/mehedi-hossain" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://twitter.com/mehedi_codes" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
-              </ul>
-            </article>
-            <article class="profile-card">
-              <h3>Md. Asad Ullah</h3>
-              <p class="profile-title">Managing Director · Operations Excellence</p>
-              <p>Leads enterprise-wide delivery, managed services, and cross-border partnerships ensuring reliable execution and growth.</p>
-              <ul class="profile-links">
-                <li><a href="mailto:zainit2022@gmail.com
-">Email</a></li>
-                <li><a href="https://www.linkedin.com/company/zaintechnologiesltd" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="history-heading">
-        <div class="container">
-          <div class="section__intro">
-            <p class="eyebrow">Journey</p>
-            <h2 id="history-heading">Milestones that shaped our growth.</h2>
-          </div>
-          <ol class="timeline">
-            <li>
-              <div class="timeline__point">2018</div>
-              <div class="timeline__content">
-                <h3>Founding</h3>
-                <p>Zain Technologies Ltd. incorporated in Bangladesh with a vision to modernise healthcare and critical infrastructure.</p>
-              </div>
-            </li>
-            <li>
-              <div class="timeline__point">2021</div>
-              <div class="timeline__content">
-                <h3>ZAIN HMS</h3>
-                <p>Launched multi-tenant hospital platform with auto-upgrades, analytics, and CI/CD-first delivery pipelines.</p>
-              </div>
-            </li>
-            <li>
-              <div class="timeline__point">2023</div>
-              <div class="timeline__content">
-                <h3>Global Partnerships</h3>
-                <p>Expanded into MENA and APAC with strategic alliances in telemedicine, research, and digital government.</p>
-              </div>
-            </li>
-            <li>
-              <div class="timeline__point">2025</div>
-              <div class="timeline__content">
-                <h3>AI-Driven Future</h3>
-                <p>Pioneering AI-assisted clinical workflows, immersive learning platforms, and national-scale data initiatives.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section section--accent" aria-labelledby="culture-heading">
-        <div class="container two-column">
-          <div>
-            <h2 id="culture-heading">Culture of purpose</h2>
-            <p>We nurture multi-disciplinary squads with clear ownership, continuous learning, and a bias for experimentation. Our culture thrives on empathy, inclusion, and measurable impact.</p>
-            <ul class="checklist">
-              <li>Cross-functional squads anchored in outcomes.</li>
-              <li>Security and compliance as shared responsibilities.</li>
-              <li>Open governance with quarterly innovation councils.</li>
-              <li>Mentorship programs for engineers, designers, and product strategists.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Community &amp; advocacy</h3>
-            <p>We speak, mentor, and contribute to communities solving healthcare, civic, and industrial challenges.</p>
-            <ul class="profile-links">
-              <li>HealthTech Summit 2024 — Clinical AI keynote</li>
-              <li>DevOps Pulse Podcast — Automating compliance with GitOps</li>
-              <li>Open-source hospital analytics templates</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand" href="index.html">
-            <img src="assets/img/logo.png" alt="Zain Technologies Ltd." width="120" height="40" />
-          </a>
-          <p>Connecting Ideas · Empowering Progress</p>
-          <p class="footer-meta">© <span data-year></span> Zain Technologies Ltd. All rights reserved.</p>
-        </div>
-        <div>
-          <h3>Company</h3>
-          <ul>
-            <li><a href="about.html" class="is-active">About</a></li>
-            <li><a href="services.html">Solutions</a></li>
-            <li><a href="governance.html">Governance</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Connect</h3>
-          <ul>
-            <li><a href="mailto:zainit2022@gmail.com">hello@zain-technologies.com</a></li>
-            <li><a href="https://www.linkedin.com/company/zaintechnologiesltd" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://x.com/mhbabo95" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Visit</h3>
-          <address>
-            Registered Office<br />
-            Dhaka, Bangladesh
-          </address>
-        </div>
+      <div class="colophon">
+        <small>© <span data-year>2026</span> Zain Technologies Ltd.</small>
+        <a href="#top" id="back-to-top">Back to top ↑</a>
       </div>
-    </footer>
-
-    <script src="assets/js/main.js" defer></script>
-  </body>
+    </div>
+  </footer>
+</body>
 </html>

@@ -85,6 +85,7 @@ const mountDom = ({ prefersDark = false } = {}) => {
      </html>`,
     {
       url: 'https://example.com',
+      runScripts: 'outside-only',
       pretendToBeVisual: true
     }
   );
@@ -92,12 +93,7 @@ const mountDom = ({ prefersDark = false } = {}) => {
   const { window } = dom;
   const { document } = window;
 
-  global.window = window;
-  global.document = document;
-  global.navigator = window.navigator;
-  global.HTMLElement = window.HTMLElement;
-  global.Node = window.Node;
-  global.MutationObserver = window.MutationObserver;
+  // Evaluate inside this DOM so tests never mutate Node's read-only navigator.
 
   Object.defineProperty(window, 'matchMedia', {
     value: createMatchMedia(prefersDark),
@@ -133,12 +129,6 @@ const mountDom = ({ prefersDark = false } = {}) => {
 
   const cleanup = () => {
     dom.window.close();
-    delete global.window;
-    delete global.document;
-    delete global.navigator;
-    delete global.HTMLElement;
-    delete global.Node;
-    delete global.MutationObserver;
   };
 
   return { window, document, cleanup };

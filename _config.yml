@@ -1,0 +1,10 @@
+exclude:
+  - node_modules
+  - tests
+  - README.md
+  - package.json
+  - package-lock.json
+  - vitest.config.js
+  - assets/js/analytics.js
+  - assets/js/zaindb.js
+  - assets/fonts/*.ttf

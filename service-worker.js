@@ -1,12 +1,18 @@
 // Cache only this site's public pages and assets. Never cache query strings or form data.
 const prefix='zain-technologies-';
-const version=prefix+'20261229.1';
+const version=prefix+'20261229.2';
 const pages=["/","/about.html","/services.html","/contact.html"];
 const core=["/assets/fonts/geist.woff2","/assets/fonts/mono.woff2","/assets/css/styles.css","/assets/css/zainbot.css","/assets/js/main.js","/assets/js/enquiry.js","/assets/js/zainbot.js","/assets/img/mark.svg","/assets/img/founder-320.webp","/manifest.webmanifest"];
 const allowed=new Set([...pages,...core]);
 
 self.addEventListener('install', event=>{
-  event.waitUntil(caches.open(version).then(cache=>cache.addAll([...allowed])));
+  // Retire the previous offline copy even if some public assets are unavailable.
+  event.waitUntil((async()=>{
+    await self.skipWaiting();
+    const cache=await caches.open(version);
+    const fresh=[...allowed].map(path=>new Request(path,{cache:'reload'}));
+    await Promise.allSettled(fresh.map(request=>cache.add(request)));
+  })());
 });
 
 self.addEventListener('activate', event=>{
